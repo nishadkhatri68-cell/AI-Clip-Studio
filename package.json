@@ -1,0 +1,15 @@
+{
+  "name": "ai-clip-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@fal-ai/client": "^1.6.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "@fal-ai/server-proxy": "^1.0.0"
+  }
+}
