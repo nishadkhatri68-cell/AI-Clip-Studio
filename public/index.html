@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>AI Clip Studio — Text to Video</title>
+<style>
+:root{color-scheme:dark;--bg:#090b16;--panel:#121629;--line:#262d49;--muted:#a5acc5;--white:#f7f8ff;--purple:#8b5cf6;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#262052 0,transparent 38%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:26px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{display:flex;gap:11px;align-items:center;font-size:20px;font-weight:800}.logo{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));font-size:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#c9cde0;font-size:12px}
+.hero{text-align:center;margin:0 auto 28px;max-width:720px}.eyebrow{color:#c4b5fd;font-weight:700;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:12px 0}.grad{background:linear-gradient(90deg,#c4b5fd,#67e8f9);color:transparent;background-clip:text}.hero p{color:var(--muted);line-height:1.6}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.panel{background:#111629eF;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 60px #0003}.panel h2{font-size:17px;margin:0 0 16px}.label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px;color:#dce1f5}textarea,select{width:100%;border:1px solid #303957;background:#0b1020;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical;line-height:1.55}textarea:focus,select:focus{border-color:var(--purple)}.hint{font-size:12px;color:var(--muted);margin-top:7px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:9px;color:#d7dcef;font-size:13px;margin-top:17px}.check input{accent-color:var(--purple);width:17px;height:17px}.btn{width:100%;border:0;border-radius:13px;padding:14px 18px;margin-top:20px;background:linear-gradient(100deg,#7c3aed,#0891b2);color:white;font-size:15px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:#1b2140;border:1px solid #30395c;color:#c9c6ff;padding:7px 10px;border-radius:99px;font-size:12px;cursor:pointer}.preview{min-height:360px;display:flex;flex-direction:column}.screen{flex:1;min-height:280px;border-radius:14px;border:1px dashed #3a4262;background:radial-gradient(circle at 50% 40%,#29264c,#0b1020 65%);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}.screen video{width:100%;max-height:470px;border-radius:10px;background:#000}.empty-icon{font-size:42px;margin-bottom:12px}.screen p{color:var(--muted);font-size:13px;line-height:1.5}.status{color:#c4b5fd;font-size:13px;margin-top:13px;min-height:20px}.download{display:none;color:#67e8f9;text-decoration:none;font-weight:700;margin-top:12px}.footer{text-align:center;color:#77809f;font-size:12px;margin-top:22px;line-height:1.7}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.top{margin-bottom:28px}.preview{min-height:320px}.screen{min-height:260px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div>AI Clip Studio</div><div class="pill">TEXT → VIDEO</div></header>
+<section class="hero"><div class="eyebrow">YOUR IDEAS, IN MOTION</div><h1>बस लिखो. <span class="grad">वीडियो बनाओ.</span></h1><p>अपना आइडिया लिखें और AI से शानदार वीडियो क्लिप बनाएं। Reels, Shorts और creative projects के लिए।</p></section>
+<section class="layout">
+<div class="panel">
+<h2>✍️ अपना वीडियो बनाएं</h2>
+<label class="label" for="prompt">आपका प्रॉम्प्ट</label>
+<textarea id="prompt" maxlength="2000" placeholder="उदाहरण: A cinematic shot of a sports bike racing through the Thar desert at golden hour, dust trails, dramatic camera movement, realistic details..."></textarea>
+<div class="hint">जितना साफ़ और विस्तार से लिखेंगे, उतना अच्छा परिणाम मिल सकता है।</div>
+<div class="examples"><button class="chip" data-prompt="A cinematic sports bike riding across the golden Thar desert at sunset, dust trails, dramatic tracking camera, photorealistic.">🏍️ बाइक सीन</button><button class="chip" data-prompt="A tiny astronaut walking through a glowing magical forest at night, fireflies, cinematic lighting, fantasy film look.">🌌 फैंटेसी</button><button class="chip" data-prompt="A beautiful Indian mountain village in monsoon, mist rolling over green hills, slow drone camera movement, cinematic realism.">🌧️ नेचर</button></div>
+<div class="row"><div><label class="label" for="duration">वीडियो की लंबाई</label><select id="duration"><option value="5">5 सेकंड</option><option value="10">10 सेकंड</option><option value="15">15 सेकंड</option></select></div><div><label class="label" for="ratio">वीडियो फॉर्मेट</label><select id="ratio"><option value="9:16">9:16 — Reels / Shorts</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div></div>
+<label class="check"><input id="audio" type="checkbox" checked> AI वीडियो में ऑडियो भी बनाएं</label>
+<button class="btn" id="generate">✦ वीडियो जनरेट करें</button>
+<div class="hint">ध्यान दें: हर सफल जनरेशन पर AI provider की फीस लग सकती है।</div>
+</div>
+<div class="panel preview"><h2>🎬 आपका वीडियो</h2><div class="screen" id="screen"><div><div class="empty-icon">▶️</div><strong>आपका वीडियो यहाँ दिखेगा</strong><p>प्रॉम्प्ट लिखें और “वीडियो जनरेट करें” दबाएं।</p></div></div><div class="status" id="status" aria-live="polite"></div><a class="download" id="download" target="_blank" rel="noopener">⬇ वीडियो डाउनलोड / खोलें</a></div>
+</section>
+<div class="footer">AI Clip Studio · Video generation powered by fal.ai / Kling<br>अपनी API key कभी भी वेबसाइट के फ्रंटएंड में न डालें।</div>
+</main>
+<script type="module">
+import { fal } from "https://esm.sh/@fal-ai/client@1.6.2";
+
+// Browser requests are routed through our Express proxy; FAL_KEY never reaches this file.
+fal.config({ proxyUrl: "/api/fal/proxy" });
+
+const promptEl=document.getElementById('prompt'), button=document.getElementById('generate'), statusEl=document.getElementById('status'), screen=document.getElementById('screen'), download=document.getElementById('download');
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>promptEl.value=b.dataset.prompt));
+button.addEventListener('click',async()=>{
+ const prompt=promptEl.value.trim();
+ if(prompt.length<5){statusEl.textContent='कृपया कम से कम 5 अक्षरों का प्रॉम्प्ट लिखें।';promptEl.focus();return;}
+ button.disabled=true;button.textContent='⏳ वीडियो बन रहा है...';statusEl.textContent='AI आपका वीडियो बना रहा है। इसमें कुछ मिनट लग सकते हैं।';download.style.display='none';
+ screen.innerHTML='<div><div class="empty-icon">✨</div><strong>वीडियो जनरेट हो रहा है...</strong><p>कृपया इस पेज को खुला रखें।</p></div>';
+ try{
+  const result = await fal.subscribe("fal-ai/kling-video/v3/standard/text-to-video", {
+   input: {
+    prompt,
+    duration: String(document.getElementById('duration').value),
+    aspect_ratio: document.getElementById('ratio').value,
+    generate_audio: document.getElementById('audio').checked,
+    shot_type: "intelligent",
+    enable_safety_checker: true
+   },
+   logs: false
+  });
+  const videoUrl = result?.data?.video?.url;
+  if (!videoUrl) throw new Error('Model ने वीडियो URL नहीं दिया। कृपया दोबारा कोशिश करें।');
+  const video=document.createElement('video');video.src=videoUrl;video.controls=true;video.playsInline=true;video.preload='metadata';screen.replaceChildren(video);
+  download.href=videoUrl;download.download=result.data.video.file_name||'ai-clip.mp4';download.style.display='inline-block';statusEl.textContent='आपका वीडियो तैयार है! 🎉';
+ }catch(e){screen.innerHTML='<div><div class="empty-icon">⚠️</div><strong>वीडियो अभी नहीं बन पाया</strong><p>'+escapeHtml(e.message)+'</p></div>';statusEl.textContent='Setup पूरा करें या दोबारा कोशिश करें।';}
+ finally{button.disabled=false;button.textContent='✦ वीडियो जनरेट करें';}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
